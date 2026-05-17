@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kosan Meranti Putra — Hunian Bernuansa Zen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --cream: #f5f0e8;
+  --ivory: #faf7f2;
+  --warm-white: #fefcf8;
+  --wood: #8b6240;
+  --wood-light: #c4956a;
+  --wood-dark: #5c3d2e;
+  --matcha: #6b7c5a;
+  --matcha-light: #8fa07a;
+  --charcoal: #2c2c2c;
+  --charcoal-soft: #3d3d3d;
+  --beige: #e8dcc8;
+  --sakura: #e8c4c0;
+  --sakura-soft: #f2dbd8;
+  --warm-gray: #8c8680;
+  --shadow-warm: rgba(139, 98, 64, 0.12);
+  --shadow-dark: rgba(44, 44, 44, 0.15);
+  --gold: #c4a45a;
+  --gold-light: #e0c87a;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans JP', 'Poppins', sans-serif;
+  background: var(--ivory);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ============================================================
+   LOADING SCREEN
+============================================================ */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--charcoal);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loading-screen.hidden { opacity: 0; visibility: hidden; }
+
+.loader-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 3rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  animation: pulse-kanji 2s ease-in-out infinite;
+  margin-bottom: 1.5rem;
+}
+
+.loader-bar {
+  width: 120px;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  animation: load-bar 1.8s ease forwards;
+}
+
+.loader-text {
+  margin-top: 1.2rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+@keyframes pulse-kanji { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes load-bar { 0% { left: -100%; } 100% { left: 0; } }
+
+/* ============================================================
+   SCROLL PROGRESS
+============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--sakura));
+  z-index: 9998;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+
+#navbar.scrolled {
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(139, 98, 64, 0.1);
+  padding: 0.9rem 2.5rem;
+  box-shadow: 0 2px 30px var(--shadow-warm);
+}
+
+.nav-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--warm-white);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+#navbar.scrolled .nav-logo { color: var(--charcoal); }
+
+.nav-logo span {
+  display: block;
+  font-size: 0.55rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.4em;
+  opacity: 0.7;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  font-weight: 300;
+  transition: all 0.3s;
+  position: relative;
+  text-transform: uppercase;
+}
+
+#navbar.scrolled .nav-links a { color: var(--warm-gray); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-links a:hover { color: var(--gold); }
+#navbar.scrolled .nav-links a:hover { color: var(--wood); }
+
+.nav-cta {
+  padding: 0.5rem 1.4rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 100px;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.9) !important;
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+
+#navbar.scrolled .nav-cta {
+  border-color: var(--wood);
+  color: var(--wood) !important;
+}
+
+.nav-cta:hover {
+  background: var(--gold) !important;
+  border-color: var(--gold) !important;
+  color: var(--charcoal) !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: white;
+  transition: all 0.3s;
+}
+
+#navbar.scrolled .hamburger span { background: var(--charcoal); }
+
+/* ============================================================
+   MOBILE NAV
+============================================================ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--charcoal);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover { color: var(--gold); opacity: 1; }
+
+.mobile-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 1.8rem;
+  color: var(--warm-gray);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(160deg, rgba(92, 61, 46, 0.82) 0%, rgba(44, 44, 44, 0.75) 60%, rgba(107, 124, 90, 0.6) 100%),
+    url('https://drive.google.com/uc?export=view&id=1jVv0-Eiu-2WAPOCMmiSz412j81tg9GPF') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: hero-zoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes hero-zoom {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.12); }
+}
+
+/* Japanese wave pattern overlay */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20'%3E%3Cpath d='M0 10 Q25 0 50 10 Q75 20 100 10' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100px 20px;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.hero-jp-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fade-up 1s ease 0.5s forwards;
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 600;
+  color: var(--warm-white);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  animation: fade-up 1s ease 0.7s forwards;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: rgba(255,255,255,0.72);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 0.8rem;
+  opacity: 0;
+  animation: fade-up 1s ease 0.9s forwards;
+}
+
+.hero-price {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fade-up 1s ease 1.0s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fade-up 1s ease 1.1s forwards;
+}
+
+.btn-primary {
+  padding: 0.85rem 2.2rem;
+  background: var(--gold);
+  color: var(--charcoal);
+  border: none;
+  border-radius: 100px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(196,164,90,0.4);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196,164,90,0.5);
+}
+
+.btn-outline {
+  padding: 0.85rem 2.2rem;
+  background: transparent;
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 100px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-2px);
+}
+
+.hero-badges {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fade-up 1s ease 1.3s forwards;
+}
+
+.badge {
+  padding: 0.4rem 1.1rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fade-up 1s ease 1.5s forwards;
+}
+
+.hero-scroll span {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%,100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SAKURA CANVAS
+============================================================ */
+#sakura-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 500;
+}
+
+/* ============================================================
+   SECTION COMMON
+============================================================ */
+section { position: relative; overflow: hidden; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+.section-title.light { color: var(--warm-white); }
+
+.section-divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ============================================================
+   ABOUT SECTION
+============================================================ */
+#about {
+  padding: 8rem 0;
+  background: var(--warm-white);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-img-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-shadow: 20px 20px 60px var(--shadow-warm);
+}
+
+.about-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.about-img-wrap:hover img { transform: scale(1.04); }
+
+.about-accent {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 80px;
+  height: 80px;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+  opacity: 0.6;
+}
+
+.about-accent-br {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-bottom: 2px solid var(--wood-light);
+  border-right: 2px solid var(--wood-light);
+  opacity: 0.4;
+}
+
+.about-zen-number {
+  position: absolute;
+  bottom: -30px;
+  left: -10px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 6rem;
+  color: var(--beige);
+  font-weight: 600;
+  line-height: 1;
+  z-index: -1;
+  user-select: none;
+}
+
+.about-content {
+  padding: 2rem 0;
+}
+
+.about-vertical-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin-bottom: 2rem;
+}
+
+.about-text {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--warm-gray);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid var(--beige);
+  padding-top: 2rem;
+}
+
+.stat-item {}
+.stat-number {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.8rem;
+  color: var(--wood);
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+/* ============================================================
+   FASILITAS SECTION
+============================================================ */
+#fasilitas {
+  padding: 8rem 0;
+  background: var(--cream);
+  position: relative;
+}
+
+#fasilitas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(139,98,64,0.08)'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.fasilitas-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.fasilitas-header .section-divider { margin: 1.5rem auto; }
+
+.fasilitas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+
+.fasilitas-card {
+  background: var(--warm-white);
+  border-radius: 12px;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid rgba(139,98,64,0.08);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.fasilitas-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--sakura));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  transform-origin: left;
+}
+
+.fasilitas-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px var(--shadow-warm);
+  border-color: rgba(196,164,90,0.2);
+}
+
+.fasilitas-card:hover::before { transform: scaleX(1); }
+
+.fasilitas-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.fasilitas-card:hover .fasilitas-icon { transform: scale(1.15) rotate(5deg); }
+
+.fasilitas-name {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   GALLERY SECTION
+============================================================ */
+#gallery {
+  padding: 8rem 0;
+  background: var(--charcoal);
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.gallery-header .section-divider { margin: 1.5rem auto; background: var(--gold); }
+.gallery-header .section-label { color: var(--gold); }
+.gallery-header .section-title { color: var(--warm-white); }
+.gallery-header p {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  margin-top: 0.8rem;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  background: var(--charcoal-soft);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  display: block;
+}
+
+.gallery-item:hover img { transform: scale(1.08); }
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44,44,44,0.85) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-caption {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: var(--cream);
+  letter-spacing: 0.1em;
+}
+
+.gallery-zoom-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.4s ease;
+  font-size: 1.1rem;
+}
+
+.gallery-item:hover .gallery-zoom-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================================================
+   LIGHTBOX
+============================================================ */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,18,16,0.96);
+  z-index: 9000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+#lightbox.open { display: flex; }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+}
+
+#lightbox-img {
+  width: 100%;
+  border-radius: 8px;
+  max-height: 80vh;
+  object-fit: contain;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+#lightbox-caption {
+  text-align: center;
+  margin-top: 1.2rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.2em;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: -3rem;
+  right: 0;
+  font-size: 1.5rem;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color 0.3s;
+  padding: 0.5rem;
+}
+
+#lightbox-close:hover { color: white; }
+
+/* ============================================================
+   LOKASI SECTION
+============================================================ */
+#lokasi {
+  padding: 8rem 0;
+  background: var(--warm-white);
+}
+
+.lokasi-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.lokasi-content { padding: 1rem 0; }
+
+.lokasi-text {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--warm-gray);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.lokasi-points {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lokasi-point {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--cream);
+  border-radius: 8px;
+  border-left: 2px solid var(--gold);
+  transition: all 0.3s ease;
+}
+
+.lokasi-point:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px var(--shadow-warm);
+}
+
+.lokasi-point-icon { font-size: 1.3rem; }
+
+.lokasi-point-text {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  font-weight: 400;
+}
+
+.map-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px var(--shadow-dark);
+  border: 1px solid var(--beige);
+  position: relative;
+}
+
+.map-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(196,164,90,0.15);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.map-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border: none;
+}
+
+/* ============================================================
+   KENYAMANAN SECTION
+============================================================ */
+#kenyamanan {
+  padding: 7rem 0;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.kenyamanan-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18vw;
+  color: rgba(139,98,64,0.04);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.kenyamanan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.kenyamanan-card {
+  background: var(--warm-white);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(139,98,64,0.07);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+
+.kenyamanan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px var(--shadow-warm);
+}
+
+.kenyamanan-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.kenyamanan-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  color: var(--charcoal);
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.kenyamanan-desc {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ============================================================
+   HARGA SECTION
+============================================================ */
+#harga {
+  padding: 8rem 0;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+.harga-ambient {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,164,90,0.12) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: blob-pulse 6s ease-in-out infinite;
+}
+
+@keyframes blob-pulse {
+  0%,100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.harga-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.harga-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(196,164,90,0.25);
+  border-radius: 20px;
+  padding: 3.5rem 4rem;
+  max-width: 600px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.harga-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.harga-badge {
+  display: inline-block;
+  padding: 0.35rem 1.2rem;
+  background: rgba(196,164,90,0.15);
+  border: 1px solid rgba(196,164,90,0.3);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  color: var(--gold-light);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.harga-amount {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--warm-white);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.harga-period {
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+
+.harga-divider {
+  width: 40px;
+  height: 1px;
+  background: rgba(196,164,90,0.4);
+  margin: 0 auto 2rem;
+}
+
+.harga-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.harga-list li {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 300;
+}
+
+.harga-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(37,211,102,0.3);
+}
+
+.btn-wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(37,211,102,0.4);
+}
+
+/* ============================================================
+   TESTIMONY SECTION
+============================================================ */
+#testimony {
+  padding: 8rem 0;
+  background: var(--warm-white);
+  overflow: hidden;
+  position: relative;
+}
+
+#testimony::before {
+  content: '声';
+  position: absolute;
+  top: 50%;
+  right: -2rem;
+  transform: translateY(-50%);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20vw;
+  color: rgba(139,98,64,0.03);
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.testimony-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.testimony-header .section-divider { margin: 1.5rem auto; }
+
+.testimony-track-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Fade edges */
+.testimony-track-wrap::before,
+.testimony-track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.testimony-track-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--warm-white), transparent);
+}
+
+.testimony-track-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--warm-white), transparent);
+}
+
+.testimony-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: testimony-scroll 32s linear infinite;
+}
+
+.testimony-track:hover { animation-play-state: paused; }
+
+@keyframes testimony-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.testimony-card {
+  width: 340px;
+  flex-shrink: 0;
+  background: var(--ivory);
+  border: 1px solid rgba(139,98,64,0.09);
+  border-radius: 16px;
+  padding: 2rem 2rem 1.8rem;
+  position: relative;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.testimony-card:hover {
+  box-shadow: 0 20px 50px var(--shadow-warm);
+  transform: translateY(-4px);
+}
+
+.testimony-card::before {
+  content: '❝';
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-size: 2.8rem;
+  color: rgba(196,164,90,0.15);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.testimony-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 1rem;
+}
+
+.testimony-stars span {
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.testimony-text {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimony-author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border-top: 1px solid var(--beige);
+  padding-top: 1.2rem;
+}
+
+.testimony-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  background: var(--cream);
+  border: 1px solid var(--beige);
+}
+
+.testimony-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.testimony-role {
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.testimony-tag {
+  display: inline-block;
+  margin-left: auto;
+  padding: 0.2rem 0.7rem;
+  background: rgba(196,164,90,0.1);
+  border: 1px solid rgba(196,164,90,0.2);
+  border-radius: 100px;
+  font-size: 0.62rem;
+  color: var(--wood);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   FORM RESERVASI SECTION
+============================================================ */
+#form-reservasi {
+  padding: 8rem 0;
+  background: var(--cream);
+  position: relative;
+}
+
+#form-reservasi::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='0.8' fill='rgba(139,98,64,0.07)'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+.form-reservasi-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+}
+
+.form-side-info {}
+
+.form-side-info .section-label { margin-bottom: 0.8rem; }
+
+.form-side-desc {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+}
+
+.form-side-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.form-perk {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.83rem;
+  color: var(--charcoal-soft);
+}
+
+.form-perk-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--warm-white);
+  border: 1px solid var(--beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.reservasi-form {
+  background: var(--warm-white);
+  border-radius: 20px;
+  padding: 2.8rem 2.5rem;
+  border: 1px solid rgba(139,98,64,0.08);
+  box-shadow: 0 20px 60px var(--shadow-warm);
+  position: relative;
+  overflow: hidden;
+}
+
+.reservasi-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.form-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  color: var(--charcoal);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.form-subtitle {
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.08em;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.3rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  background: var(--cream);
+  border: 1px solid var(--beige);
+  border-radius: 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  transition: all 0.3s ease;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  background: var(--warm-white);
+  box-shadow: 0 0 0 3px rgba(196,164,90,0.1);
+}
+
+.form-input::placeholder { color: rgba(140,134,128,0.5); }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-note {
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  margin-top: 0.9rem;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+
+.btn-form-submit {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+  margin-top: 1.5rem;
+}
+
+.btn-form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37,211,102,0.4);
+}
+
+/* ============================================================
+   KALKULATOR SECTION
+============================================================ */
+#kalkulator {
+  padding: 8rem 0;
+  background: var(--charcoal);
+  position: relative;
+  overflow: hidden;
+}
+
+.kalkulator-ambient {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107,124,90,0.1) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+.kalkulator-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kalkulator-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,164,90,0.2);
+  border-radius: 24px;
+  padding: 3rem 3.5rem;
+  backdrop-filter: blur(10px);
+  margin-top: 3rem;
+}
+
+.kalkulator-card::before {
+  content: '';
+  display: block;
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto 2.5rem;
+}
+
+.durasi-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.durasi-btn {
+  padding: 1rem 0.5rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.55);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.durasi-btn span:last-child {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+
+.durasi-btn:hover {
+  border-color: rgba(196,164,90,0.4);
+  color: var(--gold-light);
+  background: rgba(196,164,90,0.08);
+}
+
+.durasi-btn.active {
+  background: rgba(196,164,90,0.15);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.kalkulator-result {
+  background: rgba(255,255,255,0.03);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.result-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.result-price {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--warm-white);
+  font-weight: 600;
+  transition: all 0.4s ease;
+  line-height: 1.1;
+}
+
+.result-breakdown {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.result-row.discount { color: var(--matcha-light); }
+.result-row.total {
+  color: var(--gold-light);
+  font-weight: 500;
+  border-bottom: none;
+  padding-top: 0.7rem;
+  font-size: 0.85rem;
+}
+
+.result-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.3rem 1rem;
+  background: rgba(107,124,90,0.2);
+  border: 1px solid rgba(107,124,90,0.35);
+  border-radius: 100px;
+  font-size: 0.68rem;
+  color: var(--matcha-light);
+  letter-spacing: 0.15em;
+}
+
+/* ============================================================
+   FAQ SECTION
+============================================================ */
+#faq {
+  padding: 8rem 0;
+  background: var(--warm-white);
+  position: relative;
+}
+
+.faq-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.faq-side {}
+
+.faq-side-desc {
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-bottom: 2rem;
+}
+
+.faq-contact-note {
+  padding: 1.2rem 1.5rem;
+  background: var(--cream);
+  border-radius: 12px;
+  border-left: 2px solid var(--gold);
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  line-height: 1.7;
+}
+
+.faq-contact-note a {
+  color: var(--wood);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.faq-contact-note a:hover { color: var(--gold); }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.faq-item {
+  background: var(--ivory);
+  border: 1px solid rgba(139,98,64,0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item.open {
+  box-shadow: 0 8px 30px var(--shadow-warm);
+  border-color: rgba(196,164,90,0.2);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 1rem;
+}
+
+.faq-q-text {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.faq-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid var(--beige);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--wood);
+  flex-shrink: 0;
+  transition: all 0.35s ease;
+  font-weight: 600;
+}
+
+.faq-item.open .faq-icon {
+  background: var(--gold);
+  color: white;
+  border-color: var(--gold);
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px;
+}
+
+.faq-answer-inner {
+  padding: 0 1.5rem 1.4rem;
+  font-size: 0.83rem;
+  color: var(--warm-gray);
+  line-height: 1.8;
+  font-weight: 300;
+  border-top: 1px solid var(--beige);
+  padding-top: 1rem;
+  margin: 0 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .form-reservasi-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .faq-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .kalkulator-card { padding: 2rem 1.5rem; }
+  .durasi-options { grid-template-columns: repeat(2,1fr); }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   CTA SECTION
+============================================================ */
+#cta {
+  padding: 8rem 0;
+  background: linear-gradient(135deg, var(--wood-dark) 0%, var(--charcoal) 50%, var(--matcha) 100%);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20'%3E%3Cpath d='M0 10 Q25 0 50 10 Q75 20 100 10' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100px 20px;
+}
+
+.cta-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: float-blob 8s ease-in-out infinite;
+}
+
+.cta-blob-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--gold);
+  top: -100px;
+  left: -100px;
+}
+
+.cta-blob-2 {
+  width: 350px;
+  height: 350px;
+  background: var(--sakura);
+  bottom: -80px;
+  right: -80px;
+  animation-delay: -4s;
+}
+
+@keyframes float-blob {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(30px, 20px) scale(1.1); }
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: var(--warm-white);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.cta-subtitle {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-cta-maps {
+  padding: 1rem 2.2rem;
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-cta-maps:hover {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.08);
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+#footer {
+  background: #1a1816;
+  padding: 4rem 0 2rem;
+  border-top: 1px solid rgba(139,98,64,0.15);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand {}
+.footer-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.footer-tagline {
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.footer-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 280px;
+}
+
+.footer-heading {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-links a {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  transition: color 0.3s;
+  letter-spacing: 0.05em;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.footer-contact-item span:first-child { flex-shrink: 0; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.1em;
+}
+
+.footer-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: rgba(139,98,64,0.3);
+  letter-spacing: 0.3em;
+}
+
+/* ============================================================
+   FLOATING WHATSAPP
+============================================================ */
+#float-wa {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1.6rem 0.9rem 1rem;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  border-radius: 100px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 8px 25px rgba(37,211,102,0.35);
+  transition: all 0.3s ease;
+  animation: wa-bounce 3s ease-in-out infinite;
+}
+
+#float-wa:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(37,211,102,0.45);
+}
+
+@keyframes wa-bounce {
+  0%,100% { box-shadow: 0 8px 25px rgba(37,211,102,0.35); }
+  50% { box-shadow: 0 12px 35px rgba(37,211,102,0.55); }
+}
+
+.wa-icon { font-size: 1.2rem; }
+
+/* ============================================================
+   SCROLL TO TOP
+============================================================ */
+#scroll-top {
+  position: fixed;
+  bottom: 5rem;
+  right: 2rem;
+  z-index: 800;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--wood);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+#scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scroll-top:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .lokasi-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kenyamanan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .harga-card {
+    padding: 2.5rem 2rem;
+  }
+
+  .harga-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kenyamanan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .fasilitas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  #float-wa .wa-text { display: none; }
+  #float-wa { padding: 0.9rem; border-radius: 50%; }
+
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-kanji">寮</div>
+  <div class="loader-bar"></div>
+  <div class="loader-text">Meranti Putra</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- SAKURA CANVAS -->
+<canvas id="sakura-canvas"></canvas>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lightbox-inner">
+    <button id="lightbox-close">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a id="float-wa" href="https://wa.me/6287885245385" target="_blank">
+  <span class="wa-icon">💬</span>
+  <span class="wa-text">Hubungi Kami</span>
+</a>
+
+<!-- SCROLL TO TOP -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    Kosan Meranti Putra
+    <span>Hunian Bernuansa Zen</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#fasilitas">Fasilitas</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#lokasi">Lokasi</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="https://wa.me/6287885245385" target="_blank" class="nav-cta">Hubungi</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" class="mobile-link">Tentang</a>
+  <a href="#fasilitas" class="mobile-link">Fasilitas</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#lokasi" class="mobile-link">Lokasi</a>
+  <a href="#harga" class="mobile-link">Harga</a>
+  <a href="https://wa.me/6287885245385" target="_blank" class="mobile-link">Hubungi</a>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <div class="hero-jp-label">寮 — Hunian Premium</div>
+    <h1 class="hero-title">Kosan Meranti Putra</h1>
+    <p class="hero-subtitle">Hunian nyaman bernuansa tenang dengan fasilitas lengkap dan lokasi strategis.</p>
+    <div class="hero-price">✦ Mulai Rp 1.150.000 / bulan ✦</div>
+    <div class="hero-buttons">
+      <a href="#fasilitas" class="btn-primary">Lihat Fasilitas</a>
+      <a href="https://wa.me/6287885245385" target="_blank" class="btn-outline">Hubungi Sekarang</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">📶 Wifi</span>
+      <span class="badge">❄️ AC</span>
+      <span class="badge">🚂 Dekat KRL</span>
+      <span class="badge">🛣️ Dekat Tol</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT SECTION
+============================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-accent"></div>
+        <div class="about-accent-br"></div>
+        <div class="about-img-wrap">
+          <img src="https://drive.google.com/uc?export=view&id=1VfIkPUfwQIag-5PDQal6FHvgUuMvu-TL" alt="Lantai Kosan Meranti Putra" loading="lazy">
+        </div>
+        <div class="about-zen-number">一</div>
+      </div>
+
+      <!-- Content -->
+      <div class="about-content">
+        <div class="reveal reveal-delay-1">
+          <div class="about-vertical-line"></div>
+          <span class="section-label">間 — Tentang Kami</span>
+          <h2 class="section-title">Hunian yang Tenang<br>& Strategis</h2>
+          <div class="section-divider"></div>
+        </div>
+        <p class="about-text reveal reveal-delay-2">
+          Kosan Meranti Putra menghadirkan kenyamanan tinggal dengan suasana tenang, fasilitas lengkap, dan akses strategis untuk menunjang aktivitas harian. Kami percaya bahwa rumah bukan sekadar tempat bermalam — melainkan ruang untuk beristirahat, berkarya, dan berkembang.
+        </p>
+        <div class="about-stats reveal reveal-delay-3">
+          <div class="stat-item">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Unit Kamar</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">CCTV Aktif</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Kamar Mandi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FASILITAS SECTION
+============================================================ -->
+<section id="fasilitas">
+  <div class="container">
+    <div class="fasilitas-header reveal">
+      <span class="section-label">施設 — Kelengkapan</span>
+      <h2 class="section-title">Fasilitas Lengkap<br>untuk Kenyamanan Anda</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="fasilitas-grid">
+      <!-- Cards -->
+      <div class="fasilitas-card reveal reveal-delay-1">
+        <span class="fasilitas-icon">⚡</span>
+        <div class="fasilitas-name">Listrik Token</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-2">
+        <span class="fasilitas-icon">❄️</span>
+        <div class="fasilitas-name">AC</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-3">
+        <span class="fasilitas-icon">📶</span>
+        <div class="fasilitas-name">WiFi</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-4">
+        <span class="fasilitas-icon">🧊</span>
+        <div class="fasilitas-name">Kulkas Bersama</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-5">
+        <span class="fasilitas-icon">🍳</span>
+        <div class="fasilitas-name">Dapur Bersama</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-6">
+        <span class="fasilitas-icon">💧</span>
+        <div class="fasilitas-name">Air Minum Bersama</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-1">
+        <span class="fasilitas-icon">🛏️</span>
+        <div class="fasilitas-name">Tempat Tidur Lengkap</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-2">
+        <span class="fasilitas-icon">😴</span>
+        <div class="fasilitas-name">Kasur, Bantal & Guling</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-3">
+        <span class="fasilitas-icon">🚪</span>
+        <div class="fasilitas-name">Lemari</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-4">
+        <span class="fasilitas-icon">🪑</span>
+        <div class="fasilitas-name">Meja & Kursi</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-5">
+        <span class="fasilitas-icon">🚿</span>
+        <div class="fasilitas-name">Kamar Mandi (3 unit)</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-6">
+        <span class="fasilitas-icon">🏍️</span>
+        <div class="fasilitas-name">Parkir Motor</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-1">
+        <span class="fasilitas-icon">📹</span>
+        <div class="fasilitas-name">CCTV</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-2">
+        <span class="fasilitas-icon">🛣️</span>
+        <div class="fasilitas-name">Dekat Tol</div>
+      </div>
+      <div class="fasilitas-card reveal reveal-delay-3">
+        <span class="fasilitas-icon">🚂</span>
+        <div class="fasilitas-name">Dekat Stasiun KRL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY SECTION
+============================================================ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <span class="section-label">写真 — Galeri</span>
+      <h2 class="section-title light">Ryokan Gallery</h2>
+      <div class="section-divider"></div>
+      <p>Lihat keindahan dan kenyamanan hunian kami</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal reveal-delay-1" data-src="https://drive.google.com/uc?export=view&id=1tbD4fkB-XvbhCM3Lu9dvycf9dvRFZ354" data-caption="Dapur Bersama">
+        <img src="https://drive.google.com/uc?export=view&id=1tbD4fkB-XvbhCM3Lu9dvycf9dvRFZ354" alt="Dapur Bersama" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Dapur Bersama</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-src="https://drive.google.com/uc?export=view&id=1sJDLKCLYk0C9P4W8OujCgMmxSv5SpE2t" data-caption="Kamar">
+        <img src="https://drive.google.com/uc?export=view&id=1sJDLKCLYk0C9P4W8OujCgMmxSv5SpE2t" alt="Kamar" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Kamar</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-3" data-src="https://drive.google.com/uc?export=view&id=1dJFFomrmIUYrco_LD7Yv-pGnWlgTR9m2" data-caption="Kamar Mandi">
+        <img src="https://drive.google.com/uc?export=view&id=1dJFFomrmIUYrco_LD7Yv-pGnWlgTR9m2" alt="Kamar Mandi" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Kamar Mandi</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-4" data-src="https://drive.google.com/uc?export=view&id=1VfIkPUfwQIag-5PDQal6FHvgUuMvu-TL" data-caption="Lantai 1">
+        <img src="https://drive.google.com/uc?export=view&id=1VfIkPUfwQIag-5PDQal6FHvgUuMvu-TL" alt="Lantai 1" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Lantai 1</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-5" data-src="https://drive.google.com/uc?export=view&id=1iWYlfFjAx_TlD8QTEILOXEXDoMGEbeX9" data-caption="Lantai 2">
+        <img src="https://drive.google.com/uc?export=view&id=1iWYlfFjAx_TlD8QTEILOXEXDoMGEbeX9" alt="Lantai 2" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Lantai 2</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-6" data-src="https://drive.google.com/uc?export=view&id=1JmHyHxaxfvuOl1obGu6kUqQpudj6nR7i" data-caption="Ruang Jemur">
+        <img src="https://drive.google.com/uc?export=view&id=1JmHyHxaxfvuOl1obGu6kUqQpudj6nR7i" alt="Ruang Jemur" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Ruang Jemur</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-src="https://drive.google.com/uc?export=view&id=1jVv0-Eiu-2WAPOCMmiSz412j81tg9GPF" data-caption="Tampak Depan">
+        <img src="https://drive.google.com/uc?export=view&id=1jVv0-Eiu-2WAPOCMmiSz412j81tg9GPF" alt="Tampak Depan" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Tampak Depan</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-src="https://drive.google.com/uc?export=view&id=1mYXMox25IfAkdSiZVNzrRt2HXbAvpYjE" data-caption="Teras">
+        <img src="https://drive.google.com/uc?export=view&id=1mYXMox25IfAkdSiZVNzrRt2HXbAvpYjE" alt="Teras" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Teras</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-3" data-src="https://drive.google.com/uc?export=view&id=15PLVdrU76sMHAHVI1RODmTC8eWQpyFtA" data-caption="Wastafel Cuci">
+        <img src="https://drive.google.com/uc?export=view&id=15PLVdrU76sMHAHVI1RODmTC8eWQpyFtA" alt="Wastafel Cuci" loading="lazy">
+        <div class="gallery-overlay"><span class="gallery-caption">Wastafel Cuci</span></div>
+        <div class="gallery-zoom-icon">🔍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOKASI SECTION
+============================================================ -->
+<section id="lokasi">
+  <div class="container">
+    <div class="lokasi-inner">
+      <div class="lokasi-content">
+        <div class="reveal">
+          <span class="section-label">場所 — Peta Lokasi</span>
+          <h2 class="section-title">Lokasi Strategis<br>& Mudah Dijangkau</h2>
+          <div class="section-divider"></div>
+        </div>
+        <p class="lokasi-text reveal reveal-delay-1">
+          Kosan Meranti Putra berlokasi di posisi yang sangat strategis, memudahkan akses ke berbagai fasilitas dan transportasi publik untuk mendukung mobilitas harian Anda.
+        </p>
+        <div class="lokasi-points">
+          <div class="lokasi-point reveal reveal-delay-2">
+            <span class="lokasi-point-icon">🛣️</span>
+            <span class="lokasi-point-text">Akses mudah ke pintu tol terdekat</span>
+          </div>
+          <div class="lokasi-point reveal reveal-delay-3">
+            <span class="lokasi-point-icon">🚂</span>
+            <span class="lokasi-point-text">Dekat Stasiun KRL — hemat waktu commute</span>
+          </div>
+          <div class="lokasi-point reveal reveal-delay-4">
+            <span class="lokasi-point-icon">🏪</span>
+            <span class="lokasi-point-text">Lingkungan perumahan nyaman & aman</span>
+          </div>
+          <div class="lokasi-point reveal reveal-delay-5">
+            <span class="lokasi-point-icon">🎓</span>
+            <span class="lokasi-point-text">Cocok untuk pekerja & mahasiswa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrap reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d697.1922315075424!2d107.10219442869767!3d-6.265624356151074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69851dc402f9a1%3A0x963057b4c531597c!2sMeranti%20Home%20Kost%20Putra!5e0!3m2!1sen!2sid!4v1778983880323!5m2!1sen!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Kosan Meranti Putra">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KENYAMANAN SECTION
+============================================================ -->
+<section id="kenyamanan">
+  <div class="kenyamanan-bg-text">安</div>
+  <div class="container">
+    <div style="text-align:center; margin-bottom:4rem;" class="reveal">
+      <span class="section-label">安心 — Ketenangan</span>
+      <h2 class="section-title">Mengapa Memilih<br>Kosan Meranti Putra?</h2>
+      <div class="section-divider" style="margin:1.5rem auto;"></div>
+    </div>
+
+    <div class="kenyamanan-grid">
+      <div class="kenyamanan-card reveal reveal-delay-1">
+        <span class="kenyamanan-icon">🏙️</span>
+        <div class="kenyamanan-title">Lokasi Strategis</div>
+        <p class="kenyamanan-desc">Terletak dekat dengan akses transportasi utama, memudahkan mobilitas ke mana saja.</p>
+      </div>
+      <div class="kenyamanan-card reveal reveal-delay-2">
+        <span class="kenyamanan-icon">🔒</span>
+        <div class="kenyamanan-title">Keamanan 24 Jam</div>
+        <p class="kenyamanan-desc">Dilengkapi CCTV aktif sepanjang waktu untuk menjaga keamanan penghuni.</p>
+      </div>
+      <div class="kenyamanan-card reveal reveal-delay-3">
+        <span class="kenyamanan-icon">✨</span>
+        <div class="kenyamanan-title">Fasilitas Lengkap</div>
+        <p class="kenyamanan-desc">Semua kebutuhan sudah tersedia. Tinggal bawa badan, langsung bisa beristirahat.</p>
+      </div>
+      <div class="kenyamanan-card reveal reveal-delay-4">
+        <span class="kenyamanan-icon">💼</span>
+        <div class="kenyamanan-title">Cocok Pekerja</div>
+        <p class="kenyamanan-desc">Ideal untuk para profesional yang membutuhkan tempat tinggal nyaman dekat pusat aktivitas.</p>
+      </div>
+      <div class="kenyamanan-card reveal reveal-delay-5">
+        <span class="kenyamanan-icon">🎓</span>
+        <div class="kenyamanan-title">Ramah Mahasiswa</div>
+        <p class="kenyamanan-desc">Harga terjangkau dengan fasilitas memadai untuk mendukung kebutuhan belajar dan istirahat.</p>
+      </div>
+      <div class="kenyamanan-card reveal reveal-delay-6">
+        <span class="kenyamanan-icon">🌿</span>
+        <div class="kenyamanan-title">Lingkungan Tenang</div>
+        <p class="kenyamanan-desc">Suasana perumahan yang tenang dan bersih, cocok untuk istirahat optimal setelah hari yang panjang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HARGA SECTION
+============================================================ -->
+<section id="harga">
+  <div class="harga-ambient"></div>
+  <div class="container">
+    <div class="harga-inner">
+      <div style="text-align:center; margin-bottom:3rem;" class="reveal">
+        <span class="section-label" style="color:var(--gold);">料金 — Harga</span>
+        <h2 class="section-title light">Investasi untuk<br>Kenyamanan Anda</h2>
+        <div class="section-divider" style="margin:1.5rem auto; background:var(--gold);"></div>
+      </div>
+
+      <div class="harga-card reveal">
+        <div class="harga-badge">✦ Fasilitas Lengkap ✦</div>
+        <div class="harga-amount">Rp 1.150.000</div>
+        <div class="harga-period">Per Bulan</div>
+        <div class="harga-divider"></div>
+        <ul class="harga-list">
+          <li>AC</li>
+          <li>WiFi</li>
+          <li>Listrik Token</li>
+          <li>Kulkas Bersama</li>
+          <li>Dapur Bersama</li>
+          <li>Air Minum</li>
+          <li>Kasur + Bantal</li>
+          <li>Lemari</li>
+          <li>Meja & Kursi</li>
+          <li>Kamar Mandi</li>
+          <li>Parkir Motor</li>
+          <li>CCTV 24 Jam</li>
+        </ul>
+        <a href="https://wa.me/6287885245385" target="_blank" class="btn-wa">
+          💬 Hubungi Pemilik
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONY SECTION
+============================================================ -->
+<section id="testimony">
+  <div class="container">
+    <div class="testimony-header reveal">
+      <span class="section-label">声 — Testimoni</span>
+      <h2 class="section-title">Kata Mereka yang<br>Sudah Tinggal di Sini</h2>
+      <div class="section-divider"></div>
+    </div>
+  </div>
+
+  <!-- Auto-scroll carousel (duplicated for seamless loop) -->
+  <div class="testimony-track-wrap reveal">
+    <div class="testimony-track">
+
+      <!-- Card 1 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Udah 8 bulan di sini, betah banget. Kamarnya bersih, AC dingin, WiFi lancar buat kerja remote. Pemiliknya juga ramah dan responsif kalau ada masalah."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👨‍💻</div>
+          <div><div class="testimony-name">Rizky Pratama</div><div class="testimony-role">Software Developer</div></div>
+          <span class="testimony-tag">8 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Lokasinya strategis banget, jalan kaki ke stasiun KRL cepat. Buat yang kerja di Jakarta tapi nyari kos yang tenang, ini pilihan tepat. Lingkungannya aman dan nyaman."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍🏫</div>
+          <div><div class="testimony-name">Sari Dwi Rahayu</div><div class="testimony-role">Guru SMA</div></div>
+          <span class="testimony-tag">1 tahun</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Dapur bersama lengkap, ada kulkas, air minum gratis. Harga segini dengan fasilitas selengkap ini susah dicari di tempat lain. Kamar mandinya juga selalu bersih."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🎓</div>
+          <div><div class="testimony-name">Fajar Nugroho</div><div class="testimony-role">Mahasiswa S2</div></div>
+          <span class="testimony-tag">6 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"CCTV aktif 24 jam bikin nyaman, terutama buat saya yang pulang malam. Parkir motor aman, nggak perlu khawatir. Sangat rekomendasiin buat pekerja kantoran."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍💼</div>
+          <div><div class="testimony-name">Anisa Putri</div><div class="testimony-role">Staf Keuangan</div></div>
+          <span class="testimony-tag">10 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Pindah ke sini langsung kerasan. Suasananya tenang, sesama penghuni juga kooperatif. Dekat tol jadi gampang kalau mau kemana-mana. Worth it banget harganya!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🧑‍🔧</div>
+          <div><div class="testimony-name">Dimas Aditya</div><div class="testimony-role">Teknisi Lapangan</div></div>
+          <span class="testimony-tag">5 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Sebagai mahasiswa yang baru kerja, ini kos paling value for money yang pernah saya huni. AC-nya kenceng, WiFi stabil buat nonton dan belajar online. Recommended banget!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👨‍🎓</div>
+          <div><div class="testimony-name">Bagas Saputra</div><div class="testimony-role">Fresh Graduate</div></div>
+          <span class="testimony-tag">4 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Yang bikin saya betah adalah lingkungannya yang bersih dan tenang. Teman-teman sesama penghuni juga sopan. Ruang jemurnya luas, dapur bersama terawat. Puas banget!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍⚕️</div>
+          <div><div class="testimony-name">Mela Kristiani</div><div class="testimony-role">Perawat RS</div></div>
+          <span class="testimony-tag">7 bulan</span>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Saya kerja shift, kadang pulang larut malam. Di sini aman banget, ada CCTV, akses mudah. Tempat tidur nyaman, kasur empuk. Harganya juga terjangkau dibanding fasilitas yang dapat."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🧑‍🏭</div>
+          <div><div class="testimony-name">Hendro Susilo</div><div class="testimony-role">Supervisor Pabrik</div></div>
+          <span class="testimony-tag">11 bulan</span>
+        </div>
+      </div>
+
+      <!-- === DUPLICATE SET FOR SEAMLESS LOOP === -->
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Udah 8 bulan di sini, betah banget. Kamarnya bersih, AC dingin, WiFi lancar buat kerja remote. Pemiliknya juga ramah dan responsif kalau ada masalah."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👨‍💻</div>
+          <div><div class="testimony-name">Rizky Pratama</div><div class="testimony-role">Software Developer</div></div>
+          <span class="testimony-tag">8 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Lokasinya strategis banget, jalan kaki ke stasiun KRL cepat. Buat yang kerja di Jakarta tapi nyari kos yang tenang, ini pilihan tepat. Lingkungannya aman dan nyaman."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍🏫</div>
+          <div><div class="testimony-name">Sari Dwi Rahayu</div><div class="testimony-role">Guru SMA</div></div>
+          <span class="testimony-tag">1 tahun</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Dapur bersama lengkap, ada kulkas, air minum gratis. Harga segini dengan fasilitas selengkap ini susah dicari di tempat lain. Kamar mandinya juga selalu bersih."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🎓</div>
+          <div><div class="testimony-name">Fajar Nugroho</div><div class="testimony-role">Mahasiswa S2</div></div>
+          <span class="testimony-tag">6 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"CCTV aktif 24 jam bikin nyaman, terutama buat saya yang pulang malam. Parkir motor aman, nggak perlu khawatir. Sangat rekomendasiin buat pekerja kantoran."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍💼</div>
+          <div><div class="testimony-name">Anisa Putri</div><div class="testimony-role">Staf Keuangan</div></div>
+          <span class="testimony-tag">10 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Pindah ke sini langsung kerasan. Suasananya tenang, sesama penghuni juga kooperatif. Dekat tol jadi gampang kalau mau kemana-mana. Worth it banget harganya!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🧑‍🔧</div>
+          <div><div class="testimony-name">Dimas Aditya</div><div class="testimony-role">Teknisi Lapangan</div></div>
+          <span class="testimony-tag">5 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Sebagai mahasiswa yang baru kerja, ini kos paling value for money yang pernah saya huni. AC-nya kenceng, WiFi stabil buat nonton dan belajar online. Recommended banget!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👨‍🎓</div>
+          <div><div class="testimony-name">Bagas Saputra</div><div class="testimony-role">Fresh Graduate</div></div>
+          <span class="testimony-tag">4 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Yang bikin saya betah adalah lingkungannya yang bersih dan tenang. Teman-teman sesama penghuni juga sopan. Ruang jemurnya luas, dapur bersama terawat. Puas banget!"</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">👩‍⚕️</div>
+          <div><div class="testimony-name">Mela Kristiani</div><div class="testimony-role">Perawat RS</div></div>
+          <span class="testimony-tag">7 bulan</span>
+        </div>
+      </div>
+
+      <div class="testimony-card">
+        <div class="testimony-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testimony-text">"Saya kerja shift, kadang pulang larut malam. Di sini aman banget, ada CCTV, akses mudah. Tempat tidur nyaman, kasur empuk. Harganya juga terjangkau dibanding fasilitas yang dapat."</p>
+        <div class="testimony-author">
+          <div class="testimony-avatar">🧑‍🏭</div>
+          <div><div class="testimony-name">Hendro Susilo</div><div class="testimony-role">Supervisor Pabrik</div></div>
+          <span class="testimony-tag">11 bulan</span>
+        </div>
+      </div>
+
+    </div><!-- /testimony-track -->
+  </div><!-- /testimony-track-wrap -->
+</section>
+
+<!-- ============================================================
+     FORM RESERVASI SECTION
+============================================================ -->
+<section id="form-reservasi">
+  <div class="container">
+    <div class="form-reservasi-inner">
+
+      <!-- Left: info -->
+      <div class="form-side-info reveal">
+        <span class="section-label">予約 — Reservasi</span>
+        <h2 class="section-title">Tanya atau Pesan<br>Langsung di Sini</h2>
+        <div class="section-divider"></div>
+        <p class="form-side-desc">Isi form di bawah dan pesan Anda akan langsung terkirim ke WhatsApp pemilik kos — lebih cepat, lebih mudah.</p>
+        <div class="form-side-perks">
+          <div class="form-perk">
+            <div class="form-perk-icon">⚡</div>
+            <span>Langsung terhubung ke WhatsApp pemilik</span>
+          </div>
+          <div class="form-perk">
+            <div class="form-perk-icon">🕐</div>
+            <span>Respons cepat di jam aktif</span>
+          </div>
+          <div class="form-perk">
+            <div class="form-perk-icon">🔒</div>
+            <span>Data Anda hanya dikirim ke pemilik kos</span>
+          </div>
+          <div class="form-perk">
+            <div class="form-perk-icon">🏠</div>
+            <span>Survei kamar bisa diatur setelah konfirmasi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reservasi-form reveal reveal-delay-2">
+        <div class="form-title">Form Reservasi & Tanya</div>
+        <div class="form-subtitle">Pesan Anda dikirim otomatis via WhatsApp ✦</div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-nama">Nama Lengkap</label>
+          <input class="form-input" type="text" id="f-nama" placeholder="Contoh: Budi Santoso">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f-hp">Nomor HP / WA</label>
+            <input class="form-input" type="tel" id="f-hp" placeholder="08xxxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-tanggal">Rencana Masuk</label>
+            <input class="form-input" type="date" id="f-tanggal">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-durasi">Durasi Sewa</label>
+          <select class="form-input" id="f-durasi">
+            <option value="1 bulan">1 Bulan</option>
+            <option value="3 bulan">3 Bulan</option>
+            <option value="6 bulan">6 Bulan</option>
+            <option value="12 bulan">12 Bulan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-pesan">Pesan / Pertanyaan (opsional)</label>
+          <textarea class="form-input" id="f-pesan" rows="3" placeholder="Contoh: Apakah kamar masih tersedia? Bisa survei hari Sabtu?" style="resize:vertical; min-height:80px;"></textarea>
+        </div>
+
+        <button class="btn-form-submit" onclick="kirimWA()">
+          <span>💬</span> Kirim via WhatsApp
+        </button>
+        <p class="form-note">✦ Dengan mengklik tombol di atas, Anda akan diarahkan ke WhatsApp dan pesan terisi otomatis. Tidak ada data yang disimpan.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KALKULATOR SECTION
+============================================================ -->
+<section id="kalkulator">
+  <div class="kalkulator-ambient"></div>
+  <div class="container">
+    <div class="kalkulator-inner">
+      <div class="reveal">
+        <span class="section-label" style="color:var(--gold);">計算 — Kalkulasi</span>
+        <h2 class="section-title light">Kalkulator Biaya Sewa</h2>
+        <div class="section-divider" style="margin:1.5rem auto; background:var(--gold);"></div>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.4); letter-spacing:0.08em;">Pilih durasi sewa dan lihat estimasi biaya total</p>
+      </div>
+
+      <div class="kalkulator-card reveal reveal-delay-1">
+        <div class="durasi-options">
+          <button class="durasi-btn active" data-bulan="1" data-label="1 Bulan" data-diskon="0" onclick="hitungHarga(this)">
+            <span>1 Bulan</span>
+            <span>Normal</span>
+          </button>
+          <button class="durasi-btn" data-bulan="3" data-label="3 Bulan" data-diskon="0" onclick="hitungHarga(this)">
+            <span>3 Bulan</span>
+            <span>Normal</span>
+          </button>
+          <button class="durasi-btn" data-bulan="6" data-label="6 Bulan" data-diskon="5" onclick="hitungHarga(this)">
+            <span>6 Bulan</span>
+            <span>Hemat 5%</span>
+          </button>
+          <button class="durasi-btn" data-bulan="12" data-label="12 Bulan" data-diskon="10" onclick="hitungHarga(this)">
+            <span>12 Bulan</span>
+            <span>Hemat 10%</span>
+          </button>
+        </div>
+
+        <div class="kalkulator-result">
+          <div class="result-label">Total Estimasi Biaya</div>
+          <div class="result-price" id="result-total">Rp 1.150.000</div>
+          <div class="result-breakdown" id="result-breakdown">
+            <div class="result-row">
+              <span>Harga per bulan</span>
+              <span>Rp 1.150.000</span>
+            </div>
+            <div class="result-row">
+              <span>Durasi</span>
+              <span id="r-durasi">1 bulan</span>
+            </div>
+            <div class="result-row discount" id="r-diskon-row" style="display:none;">
+              <span id="r-diskon-label">Potongan</span>
+              <span id="r-diskon-val">– Rp 0</span>
+            </div>
+            <div class="result-row total">
+              <span>Total yang dibayar</span>
+              <span id="r-total-val">Rp 1.150.000</span>
+            </div>
+          </div>
+          <div id="result-badge" style="display:none;" class="result-badge">🎉 Hemat lebih banyak!</div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;" class="reveal reveal-delay-2">
+        <a href="https://wa.me/6287885245385" target="_blank" class="btn-wa" style="display:inline-flex;">
+          💬 &nbsp;Tanya Ketersediaan Kamar
+        </a>
+        <p style="font-size:0.7rem; color:rgba(255,255,255,0.25); margin-top:1rem; letter-spacing:0.1em;">
+          * Estimasi berdasarkan harga dasar Rp 1.150.000/bulan. Konfirmasi final via WhatsApp.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ SECTION
+============================================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-inner">
+
+      <!-- Left -->
+      <div class="reveal">
+        <span class="section-label">問 — FAQ</span>
+        <h2 class="section-title">Pertanyaan yang<br>Sering Ditanyakan</h2>
+        <div class="section-divider"></div>
+        <p class="faq-side-desc">Kumpulan jawaban untuk pertanyaan umum calon penghuni. Tidak ketemu jawabannya? Hubungi kami langsung.</p>
+        <div class="faq-contact-note">
+          Masih ada pertanyaan lain?<br>
+          Chat langsung ke <a href="https://wa.me/6287885245385" target="_blank">WhatsApp 087885245385</a> — kami siap membantu.
+        </div>
+      </div>
+
+      <!-- Right: accordion -->
+      <div class="faq-list reveal reveal-delay-2">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah kos ini khusus putra atau bisa campur?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Kosan Meranti Putra adalah kos <strong>khusus putra</strong>. Tidak tersedia untuk penghuni putri maupun pasangan.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Berapa bulan bayar di muka saat pertama masuk?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Umumnya <strong>1 bulan di muka</strong> + uang jaminan 1 bulan (refundable). Konfirmasi detail bisa langsung via WhatsApp pemilik.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah WiFi tersedia di dalam kamar?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Ya, <strong>WiFi tersedia dan dapat diakses dari dalam kamar</strong>. Koneksi stabil untuk kebutuhan kerja remote, belajar online, maupun streaming.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah listrik sudah termasuk atau pakai token sendiri?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Listrik menggunakan <strong>sistem token mandiri</strong> per kamar. Penghuni mengisi token sesuai pemakaian masing-masing, sehingga lebih hemat dan adil.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah boleh memasak di kamar?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Memasak di kamar <strong>tidak diizinkan</strong> demi keamanan. Tersedia <strong>dapur bersama yang lengkap</strong> di area kos untuk memasak bersama.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah ada batasan jam malam atau jam masuk?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Tidak ada batasan jam masuk yang ketat, namun penghuni diharapkan menjaga ketenangan lingkungan terutama setelah pukul <strong>22.00 WIB</strong>.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Berapa jarak ke stasiun KRL dan pintu tol terdekat?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Lokasi sangat strategis — <strong>dekat Stasiun KRL</strong> yang bisa dijangkau dengan ojek/motor, serta <strong>akses tol yang mudah</strong> untuk pengguna kendaraan pribadi. Detail jarak bisa dicek via Google Maps yang sudah kami embed di atas.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Apakah bisa survei kamar sebelum memutuskan sewa?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner"><strong>Tentu bisa!</strong> Hubungi pemilik via WhatsApp untuk mengatur jadwal survei. Kami dengan senang hati menunjukkan kamar dan fasilitas secara langsung.</div>
+          </div>
+        </div>
+
+      </div><!-- /faq-list -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA SECTION
+============================================================ -->
+<section id="cta">
+  <div class="cta-pattern"></div>
+  <div class="cta-blob cta-blob-1"></div>
+  <div class="cta-blob cta-blob-2"></div>
+
+  <div class="container">
+    <div class="cta-content">
+      <div class="reveal">
+        <span class="section-label" style="color:var(--gold-light);">予約 — Reservasi</span>
+        <h2 class="cta-title">Tertarik Tinggal di<br>Kosan Meranti Putra?</h2>
+        <p class="cta-subtitle">Hubungi kami sekarang dan wujudkan hunian impian Anda</p>
+      </div>
+      <div class="cta-buttons reveal reveal-delay-2">
+        <a href="https://wa.me/6287885245385" target="_blank" class="btn-wa" style="font-size:0.92rem; padding:1.1rem 2.8rem;">
+          💬 &nbsp;Chat WhatsApp Sekarang
+        </a>
+        <a href="#lokasi" class="btn-cta-maps">📍 &nbsp;Lihat Lokasi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Kosan Meranti Putra</div>
+        <div class="footer-tagline">Hunian Bernuansa Zen</div>
+        <p class="footer-desc">Hunian nyaman dengan fasilitas lengkap dan lokasi strategis, menghadirkan ketenangan di tengah kesibukan kota.</p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#fasilitas">Fasilitas</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+          <li><a href="#harga">Harga</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Kontak</div>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <span>💬</span>
+            <a href="https://wa.me/6287885245385" target="_blank" style="color:rgba(255,255,255,0.35); text-decoration:none; transition:color 0.3s;" onmouseover="this.style.color='#c4a45a'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">
+              087885245385
+            </a>
+          </div>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Meranti Home Kost Putra</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>🕐</span>
+            <span>Senin – Minggu, 07.00 – 21.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Kosan Meranti Putra. All rights reserved.</div>
+      <div class="footer-jp">寮 · 安 · 静</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+// ============================================================
+// LOADING SCREEN
+// ============================================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').classList.add('hidden');
+  }, 2000);
+});
+
+// ============================================================
+// NAVBAR SCROLL
+// ============================================================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// ============================================================
+// SCROLL PROGRESS
+// ============================================================
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = (window.scrollY / scrollTotal) * 100;
+  progressBar.style.width = scrolled + '%';
+});
+
+// ============================================================
+// SCROLL TO TOP
+// ============================================================
+const scrollTopBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    scrollTopBtn.classList.add('visible');
+  } else {
+    scrollTopBtn.classList.remove('visible');
+  }
+});
+
+// ============================================================
+// REVEAL ON SCROLL
+// ============================================================
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ============================================================
+// ACTIVE NAV HIGHLIGHT
+// ============================================================
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.5 });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+mobileClose.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ============================================================
+// GALLERY LIGHTBOX
+// ============================================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    lightboxImg.src = item.dataset.src;
+    lightboxCaption.textContent = item.dataset.caption;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  lightboxImg.src = '';
+}
+
+// ============================================================
+// SAKURA PETALS ANIMATION
+// ============================================================
+const canvas = document.getElementById('sakura-canvas');
+const ctx = canvas.getContext('2d');
+
+let petals = [];
+let W, H;
+
+function resizeCanvas() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createPetal() {
+  return {
+    x: Math.random() * W,
+    y: -20,
+    size: Math.random() * 8 + 4,
+    speedX: (Math.random() - 0.5) * 1.5,
+    speedY: Math.random() * 1.5 + 0.8,
+    rotation: Math.random() * Math.PI * 2,
+    rotationSpeed: (Math.random() - 0.5) * 0.05,
+    opacity: Math.random() * 0.5 + 0.2,
+    color: `hsl(${345 + Math.random() * 20}, ${60 + Math.random() * 20}%, ${80 + Math.random() * 10}%)`
+  };
+}
+
+function drawPetal(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rotation);
+  ctx.globalAlpha = p.opacity;
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  // Petal shape
+  ctx.moveTo(0, -p.size);
+  ctx.bezierCurveTo(p.size * 0.6, -p.size * 0.6, p.size * 0.6, p.size * 0.2, 0, p.size * 0.4);
+  ctx.bezierCurveTo(-p.size * 0.6, p.size * 0.2, -p.size * 0.6, -p.size * 0.6, 0, -p.size);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animateSakura() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Spawn new petals
+  if (petals.length < 25 && Math.random() < 0.04) {
+    petals.push(createPetal());
+  }
+
+  petals = petals.filter(p => p.y < H + 30);
+
+  petals.forEach(p => {
+    p.x += p.speedX + Math.sin(p.y * 0.01) * 0.5;
+    p.y += p.speedY;
+    p.rotation += p.rotationSpeed;
+    drawPetal(p);
+  });
+
+  requestAnimationFrame(animateSakura);
+}
+
+animateSakura();
+
+// ============================================================
+// SMOOTH SCROLL
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ============================================================
+// FORM RESERVASI — KIRIM VIA WHATSAPP
+// ============================================================
+function kirimWA() {
+  const nama    = document.getElementById('f-nama').value.trim();
+  const hp      = document.getElementById('f-hp').value.trim();
+  const tanggal = document.getElementById('f-tanggal').value;
+  const durasi  = document.getElementById('f-durasi').value;
+  const pesan   = document.getElementById('f-pesan').value.trim();
+
+  if (!nama) { alert('Mohon isi nama lengkap Anda.'); document.getElementById('f-nama').focus(); return; }
+  if (!hp)   { alert('Mohon isi nomor HP / WhatsApp Anda.'); document.getElementById('f-hp').focus(); return; }
+
+  const tgl = tanggal
+    ? new Date(tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })
+    : 'belum ditentukan';
+
+  let msg = `Halo, saya tertarik dengan Kosan Meranti Putra 🏠\n\n`;
+  msg += `*Nama:* ${nama}\n`;
+  msg += `*No. HP:* ${hp}\n`;
+  msg += `*Rencana Masuk:* ${tgl}\n`;
+  msg += `*Durasi Sewa:* ${durasi}\n`;
+  if (pesan) msg += `*Pesan:* ${pesan}\n`;
+  msg += `\nMohon informasi ketersediaan kamar. Terima kasih!`;
+
+  const url = `https://wa.me/6287885245385?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// ============================================================
+// KALKULATOR BIAYA SEWA
+// ============================================================
+const BASE_PRICE = 1150000;
+
+function hitungHarga(btn) {
+  // Update active button
+  document.querySelectorAll('.durasi-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const bulan  = parseInt(btn.dataset.bulan);
+  const diskon = parseInt(btn.dataset.diskon);
+  const label  = btn.dataset.label;
+
+  const subtotal    = BASE_PRICE * bulan;
+  const potongan    = Math.round(subtotal * diskon / 100);
+  const total       = subtotal - potongan;
+
+  const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+
+  // Animate total
+  const el = document.getElementById('result-total');
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(8px)';
+  setTimeout(() => {
+    el.textContent = fmt(total);
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+    el.style.transition = 'all 0.4s ease';
+  }, 180);
+
+  document.getElementById('r-durasi').textContent   = label;
+  document.getElementById('r-total-val').textContent = fmt(total);
+
+  const diskonRow = document.getElementById('r-diskon-row');
+  const badge     = document.getElementById('result-badge');
+  if (diskon > 0) {
+    diskonRow.style.display = 'flex';
+    document.getElementById('r-diskon-label').textContent = `Potongan ${diskon}%`;
+    document.getElementById('r-diskon-val').textContent   = `– ${fmt(potongan)}`;
+    badge.style.display = 'inline-block';
+    badge.textContent   = `🎉 Hemat ${fmt(potongan)} kalau sewa ${label.toLowerCase()}!`;
+  } else {
+    diskonRow.style.display = 'none';
+    badge.style.display     = 'none';
+  }
+}
+
+// ============================================================
+// FAQ ACCORDION
+// ============================================================
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  // Toggle current
+  if (!isOpen) item.classList.add('open');
+}
+
+// ============================================================
+// PARALLAX HERO
+// ============================================================
+const heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  if (scrollY < window.innerHeight) {
+    heroBg.style.transform = `scale(1.05) translateY(${scrollY * 0.25}px)`;
+  }
+});
+</script>
+</body>
+</html>
